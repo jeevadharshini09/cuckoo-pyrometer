@@ -1,0 +1,144 @@
+:root {
+  --bg-attic: #15100d;
+  --bg-panel: #231a14;
+  --border-carved: #9a6e38;
+  --text-parchment: #f4ead6;
+  --text-muted: #bba992;
+  --accent-amber: #e89b3c;
+  --accent-cobalt: #4da6ff;
+  --accent-emerald: #4fd18b;
+  --accent-crimson: #e05d53;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #2d2017 0%, var(--bg-attic) 72%);
+  color: var(--text-parchment);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 992px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-carved);
+  border-radius: 12px;
+  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.6);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand h1 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  background: rgba(232, 155, 60, 0.18);
+  color: var(--accent-amber);
+  border: 1px solid rgba(232, 155, 60, 0.5);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-subtle {
+  background: #31241b;
+  color: var(--text-parchment);
+  border-color: #553f2c;
+}
+
+.btn-subtle:hover {
+  background: #3d2e22;
+  border-color: var(--border-carved);
+}
+
+.btn-accent {
+  background: rgba(232, 155, 60, 0.2);
+  color: var(--accent-amber);
+  border-color: var(--accent-amber);
+}
+
+.btn-accent:hover {
+  background: rgba(232, 155, 60, 0.34);
+}
+
+.stage-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: #100c09;
+  border-radius: 8px;
+  border: 1px solid #443224;
+  overflow: hidden;
+}
+
+#game-canvas {
+  width: 100%;
+  height: auto;
+  max-width: 960px;
+  aspect-ratio: 16 / 10;
+  display: block;
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+
+.controls-bar strong {
+  color: var(--text-parchment);
+}

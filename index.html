@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1393: Cuckoo Pyrometer</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">G1393</span>
+        <h1>Cuckoo Pyrometer</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-level-1" class="btn btn-subtle" type="button">Level 1</button>
+        <button id="btn-level-2" class="btn btn-subtle" type="button">Level 2</button>
+        <button id="btn-restart" class="btn btn-accent" type="button" title="Instant Restart (R)">Restart (R)</button>
+        <button id="btn-mute" class="btn btn-subtle" type="button" title="Toggle Sound (M)">Sound: On</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game-canvas" width="960" height="600" aria-label="Cuckoo Pyrometer Game Canvas"></canvas>
+    </main>
+
+    <footer class="controls-bar">
+      <span><strong>Move:</strong> WASD / Arrows or Click</span>
+      <span><strong>Match Filament:</strong> Q / E or Click Ring</span>
+      <span><strong>Strike Chime:</strong> Space / F or Click Bell</span>
+      <span><strong>Select Node:</strong> 1–3 / Tab</span>
+      <span><strong>Restart:</strong> R</span>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
