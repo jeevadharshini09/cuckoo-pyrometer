@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>G1393: Cuckoo Pyrometer — Test Runner</title>
+  <style>
+    body { font-family: "Segoe UI", sans-serif; background: #15100d; color: #f4ead6; padding: 24px; }
+    h1 { color: #e89b3c; margin-bottom: 12px; }
+    .pass { color: #4fd18b; }
+    .fail { color: #e84f45; }
+    li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <h1>G1393: Cuckoo Pyrometer — Unit &amp; Simulation Tests</h1>
+  <p id="summary">Running tests...</p>
+  <ul id="results"></ul>
+
+  <script type="module">
+    import { runTests } from './game.test.js';
+
+    const summary = runTests();
+    window.__TEST_RESULTS__ = summary;
+
+    const summaryEl = document.getElementById('summary');
+    summaryEl.textContent = `${summary.passed}/${summary.total} tests passed (${summary.failed} failed).`;
+    summaryEl.className = summary.failed === 0 ? 'pass' : 'fail';
+
+    const listEl = document.getElementById('results');
+    for (const r of summary.results) {
+      const li = document.createElement('li');
+      li.className = r.ok ? 'pass' : 'fail';
+      li.textContent = `${r.ok ? 'PASS' : 'FAIL'} — ${r.name}${r.error ? `: ${r.error}` : ''}`;
+      listEl.appendChild(li);
+    }
+  </script>
+</body>
+</html>

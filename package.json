@@ -1,0 +1,9 @@
+{
+  "name": "cuckoo-pyrometer",
+  "version": "1.0.0",
+  "description": "G1393: Cuckoo Pyrometer - 2D match-driven logic game in HTML5 Canvas",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/game.test.js"
+  }
+}
