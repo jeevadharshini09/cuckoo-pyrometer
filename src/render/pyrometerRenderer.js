@@ -125,11 +125,29 @@ export function renderPyrometers(ctx, state) {
     ctx.lineWidth = matched ? 3 : 2;
     ctx.stroke();
 
+    // Cooldown progress sweep on bell when cooling down
+    if (node.chimeCooldown > 0) {
+      const cdRatio = Math.min(1, node.chimeCooldown / GAME_CONFIG.chimeCooldownSeconds);
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * cdRatio);
+      ctx.strokeStyle = 'rgba(244, 234, 214, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
     ctx.fillStyle = '#17100c';
     ctx.font = 'bold 11px "Segoe UI", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(active.glyph, 0, 1);
+
+    // Resonance ready badge when matched & in sweet spot
+    if (matched && node.inSweetSpot) {
+      ctx.fillStyle = PALETTE.brassBright;
+      ctx.font = 'bold 10px "Segoe UI", sans-serif';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText('CHIME!', 0, arcRadius + 10);
+    }
 
     // Target match badge above housing
     ctx.textBaseline = 'alphabetic';
@@ -155,7 +173,7 @@ export function renderPyrometers(ctx, state) {
     ctx.fillText(
       `[${i + 1}] ${active.name}`,
       0,
-      arcRadius + 22,
+      arcRadius + 24,
     );
 
     ctx.restore();
